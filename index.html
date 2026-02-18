@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr.Atef App 2.0 | بحث عن دواء</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons for premium feel -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- PapaParse for robust CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i data-lucide="pill"></i>
+                <span>Dr.Atef App 2.0</span>
+            </div>
+            <button class="theme-toggle" id="theme-toggle" title="تبديل الوضع">
+                <i data-lucide="moon" id="theme-icon"></i>
+            </button>
+        </header>
+
+        <main>
+            <div class="search-container">
+                <div class="input-wrapper">
+                    <div class="search-icon">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <input type="text" id="search-input" class="search-input" placeholder="ابحث عن اسم الدواء..."
+                        autocomplete="off">
+                    <button id="clear-btn" class="clear-btn" title="مسح">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <div id="autocomplete-list" class="autocomplete-list"></div>
+            </div>
+
+            <div id="result-container" class="result-container">
+                <div class="result-card">
+                    <h2 id="result-title" class="result-title"></h2>
+                    <div id="result-type" class="result-type"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="status-bar">
+            <p id="medicine-count">جاري تحميل البيانات...</p>
+            <div id="fallback-container" style="display: none; margin-top: 1rem;">
+                <input type="file" id="file-input" accept=".csv" style="display: none;">
+                <button id="load-file-btn" class="fallback-btn">
+                    <i data-lucide="file-up"></i>
+                    <span>اختيار ملف Book1.csv من جهازك</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
